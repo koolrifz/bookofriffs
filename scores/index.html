@@ -49,6 +49,7 @@
 {
   const yt = id => `https://www.youtube.com/watch?v=${id}`;
   const tunes = [
+    {slug: "autumn-leaves", name: "Autumn Leaves", videos: []},
     {slug: "all-of-me", name: "All of Me", videos: [["Melody, Scales & Solo", "kQYgnnMEBUM"]]},
     {slug: "bernies-tune", name: "Bernie’s Tune", videos: [["Melody, Scales & Solo", "RsQesgpHdhk"], ["Lesson: 6th diminished & minor ii–V", "NE4QamtaoK8"]]},
     {slug: "out-of-nowhere", name: "Out of Nowhere", videos: [["Melody, Scales & Solo", "TZeUMwIJYHA"]]}
@@ -57,7 +58,7 @@
   document.getElementById("tunes").innerHTML = tunes.map(t => `
     <section class="tune" id="${t.slug}">
       <h3>${t.name}</h3>
-      <p class="vlinks">Watch: ${t.videos.map(([label, id]) => `<a href="${yt(id)}">${label}</a>`).join(" · ")}</p>
+      ${t.videos.length ? `<p class="vlinks">Watch: ${t.videos.map(([label, id]) => `<a href="${yt(id)}">${label}</a>`).join(" · ")}</p>` : ""}
       <div class="keys">${keys.map(([k, label, sub]) => `<a href="/scores/${t.slug}-${k}.pdf" data-goatcounter-click="pdf-${t.slug}-${k}">${label}<small>${sub}</small></a>`).join("")}</div>
     </section>`).join("");
 }
